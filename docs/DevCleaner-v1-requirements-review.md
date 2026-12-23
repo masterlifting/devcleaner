@@ -1,6 +1,6 @@
 # DevCleaner v1 — Consolidated Requirements & Architecture Review
 
-**Статус:** consolidated requirements baseline / safety policies confirmed; issue drafts remain unpublished  
+**Статус:** consolidated requirements baseline / safety policies confirmed; execution is tracked in the sub-issues of [#48](https://github.com/masterlifting/devcleaner/issues/48)  
 **Дата:** 2026-10-15  
 **Источник:** 92 ответа в requirements discovery interview, подтверждённый выбор B по Q93, уточнение Q25 (без автоматического удаления карантина) и утверждённые сквозные архитектурные требования к F#/OpenCode.  
 **Применение:** основной исходный материал для GitHub Project, milestones, GitHub Issues и независимого PR review.  
@@ -313,4 +313,4 @@
 
 ---
 
-**Следующий шаг:** подготовленные milestones, issue template и dependency graph готовы к публикации после определения GitHub-репозитория и владельца. GitHub Issues [#1–#45](https://github.com/masterlifting/devcleaner/issues) опубликованы; GitHub Project пока не создан.
+**Исполнение:** актуальные задачи, их зависимости, объём первой поставки и критерии приёмки ведутся в sub-issues [#48](https://github.com/masterlifting/devcleaner/issues/48) (включая [mcp-store#160](https://github.com/masterlifting/mcp-store/issues/160)); утверждённые решения D1–D4 записаны в #48. Этот документ содержит продуктовые требования и утверждённые решения, но не является вторым источником графа выполнения.
