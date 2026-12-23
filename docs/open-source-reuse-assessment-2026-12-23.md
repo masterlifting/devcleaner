@@ -2,6 +2,8 @@
 
 **Review date:** 2026-12-23. **Scope:** planned issues #1–#45 in `masterlifting/devcleaner`; new multi-client / MCP goals added to the rubric.
 
+**Issue numbers** in this document predate the replan in [#48](https://github.com/masterlifting/devcleaner/issues/48). Issues #6, #9, #21, #23, #31, #35, #36, #39, #40, #41 and #44 were merged into other issues (see the #48 merge map), and the proposed MCP producer is [mcp-store#160](https://github.com/masterlifting/mcp-store/issues/160). The research conclusions, the reuse register and the approved decisions are recorded in #48, not here.
+
 This is a **source-level/documentation assessment**, not a claim of installed/built/tested Windows behavior. Repositories are moving targets. Where a README states roadmap items, treat them as unverified until the exact runnable path is proven.
 
 ## Scoring method
@@ -391,31 +393,9 @@ This is a **source-level/documentation assessment**, not a claim of installed/bu
 - BleachBit/CleanerML: GPL-3.0-or-later. Study workflow and language; do not copy implementation or cleaner data into a permissively licensed project without a compatible license strategy.
 - Kondo: MIT developer artifact discovery and CLI/UI, but project explicitly warns it behaves like `rm -rf` with a prompt, not a managed quarantine.
 
-## Library-first integration candidates (preliminary; revalidate before adoption)
+## Outcome
 
-These suggestions are **not approved dependencies**. They must pass license, version, API stability, Windows support, safety, and integration-cost checks under [issue #48](https://github.com/masterlifting/devcleaner/issues/48).
-
-| Capability | Candidate to verify | Preferred integration approach |
-|---|---|---|
-| Filesystem scan and metadata | .NET `System.IO` and existing Windows platform APIs | Built-in first; profile performance before considering Rust FFI |
-| Restart Manager / identifying file holders | `Meziantou.Framework.Win32.RestartManager`, Vanara Win32 wrappers | NuGet package only when it avoids substantive interop code |
-| Registry, services, tasks and Windows inspection | Supported Windows/.NET APIs; Vanara for missing Win32 edges | Direct API/package; keep Windows changes read-only |
-| Git protection | Installed Git executable (`git status`, `git ls-files`, `git worktree`) | Deterministic CLI; do not parse Git internal object storage |
-| Shared records, domain decisions and errors | F# records/DU/`Result` and .NET abstractions | No additional framework by default |
-| LLM provider abstraction | `Microsoft.Extensions.AI` and actual provider SDKs | Stable interface behind privacy/tool authorization boundary |
-| MCP frontend | Existing `mcp-store` F# SDK adapter and Resolver | Thin stdio producer; Core owns state and safety |
-| Official cache operations | Tool-supported NuGet/npm/pnpm/Yarn CLI subcommands | Narrow CLI adapters after scope review and observable verification |
-| Reusable Rust subsystem | ReClaim/Czkawka/Purify audited source where justified | Prefer independently reusable crate/CLI; native ABI only with measurable payoff |
-
-An upstream application fork is a **competing strategy**, not the default outcome. For each capability prefer built-in API, then maintained library, then licensed and audited source, and finally minimal custom implementation. The research below is source-level evidence; it does **not** certify safe execution on Windows.
-
-## Recommended decisions
-
-1. **Candidate A:** Evaluate ReClaim as a complete Rust/Tauri fork, preserving its scanner/rules/Windows readers. Make managed same-volume quarantine, typed mutation contracts, actor ownership and Git-aware checks hard acceptance gates before allowing deletion. Keep any LLM path read-only and separately authorized.
-2. **Candidate B:** Keep original F#/.NET/Avalonia and consume permissively licensed, independently auditable rule data or native helper CLI integrations rather than porting an entire Rust engine; no forced FFI/NuGet facade for an unrelated runtime. This saves integration risk but requires more core implementation.
-3. **Purify:** Do not use the quarantine module unchanged. Only consider a fork after a Windows canary demonstrates same-volume-only, no unattended purge, strict identity validation, and interrupted transaction behavior.
-4. **MCP:** The production `mcp-store` has a .NET F# stdio adapter and a resolver; if using Rust, prefer a single typed core and narrow process/CLI JSON contract or introduce a Rust producer with normal mcp-store distribution support. Do not independently implement cleanup state in the MCP host.
-5. **Before choosing:** Build/run 2 candidates on disposable Windows fixture with symlinks, nested junctions, dirty Git worktree, locked file, cloud placeholder, destination conflict, interrupted quarantine, and concurrent UI/MCP. Do not test cleanup against the operator's real home directory.
+The library-first candidates and the decision between a fork and an original implementation are settled in [#48](https://github.com/masterlifting/devcleaner/issues/48): see its research conclusions (a complete-product fork is rejected) and its reuse register. The evidence above is source-level; it does **not** certify safe execution on Windows, and each dependency is still verified at its issue's Preflight.
 
 ## Primary source links
 
